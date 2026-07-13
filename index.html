@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Many Red Wigglers Do You Need?</title>
+<style>
+  :root {
+    --bg: #faf6ef;
+    --card: #ffffff;
+    --ink: #2b2318;
+    --ink-soft: #5c5142;
+    --accent: #6b8f47;
+    --accent-dark: #4d6a30;
+    --accent-light: #e4efd8;
+    --warn-bg: #fdf1e0;
+    --warn-ink: #8a5a1a;
+    --border: #e5ddcd;
+    --shadow: 0 2px 10px rgba(43,35,24,0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.hero {
+    text-align: center;
+    padding: 40px 20px 24px;
+  }
+  header.hero h1 {
+    font-size: 2rem;
+    margin: 0 0 8px;
+    color: var(--accent-dark);
+  }
+  header.hero p {
+    color: var(--ink-soft);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .dashboard-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding-top: 16px;
+  }
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    background: var(--accent-dark);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 6px 20px rgba(43,35,24,0.18);
+  }
+  .dashboard-fade {
+    height: 28px;
+    background: linear-gradient(to bottom, var(--bg) 0%, rgba(250, 246, 239, 0) 100%);
+    pointer-events: none;
+  }
+  .dash-stat { text-align: center; }
+  .dash-num { font-size: 1.7rem; font-weight: 800; color: white; line-height: 1.1; }
+  .dash-sub { font-size: 0.78rem; color: #d6e8c4; margin-top: 2px; }
+  .dash-label { font-size: 0.74rem; color: #c3dba7; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 4px; }
+
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  section h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    flex: none;
+  }
+
+  .facts-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .facts-section summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 4px 0;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+  .facts-section summary::-webkit-details-marker { display: none; }
+  .facts-section summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 8px;
+    transition: transform 0.15s ease;
+  }
+  .facts-section[open] summary::before { transform: rotate(90deg); }
+  .facts-list {
+    margin: 12px 0 4px;
+    padding-left: 20px;
+    font-size: 0.88rem;
+  }
+  .facts-list li { margin-bottom: 6px; }
+  .facts-list b { color: var(--accent-dark); }
+
+  .inline-faq {
+    margin-top: 16px;
+    background: var(--accent-light);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .inline-faq summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--accent-dark);
+  }
+  .inline-faq summary::-webkit-details-marker { display: none; }
+  .inline-faq summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 8px;
+    transition: transform 0.15s ease;
+  }
+  .inline-faq[open] summary::before { transform: rotate(90deg); }
+  .inline-faq p { font-size: 0.88rem; margin: 10px 0 0; }
+
+  label { font-weight: 600; font-size: 0.88rem; display: block; margin-bottom: 4px; }
+  .field { margin-bottom: 14px; }
+  input[type=number], select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #fffdf9;
+  }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 14px; }
+  .item-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 12px; margin: 14px 0 6px; }
+  .item-grid .field { margin-bottom: 4px; }
+  .item-grid label { font-weight: 500; color: var(--ink-soft); }
+
+  .link-toggle {
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 0;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+  }
+  .link-toggle:hover { color: var(--accent-dark); }
+  .item-grid-wrap {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.25s ease;
+  }
+  .item-grid-wrap.expanded {
+    max-height: 500px;
+    opacity: 1;
+  }
+
+  .result-box {
+    margin-top: 18px;
+    background: var(--accent-light);
+    border-radius: 10px;
+    padding: 18px 20px;
+    outline: none;
+    transition: box-shadow 0.2s ease;
+  }
+  .result-box:focus { box-shadow: 0 0 0 3px var(--accent); }
+  @keyframes resultPulse {
+    0% { opacity: 0.3; transform: translateY(6px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .result-box.pulse { animation: resultPulse 0.4s ease; }
+  .result-box .headline {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-bottom: 6px;
+  }
+  .result-box .sub { font-size: 0.9rem; color: var(--ink-soft); }
+  .stat-row { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 10px; }
+  .stat { min-width: 120px; }
+  .stat .num { font-size: 1.4rem; font-weight: 700; color: var(--accent-dark); }
+  .stat .label { font-size: 0.78rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.03em; }
+
+  .bin-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.88rem; }
+  .bin-table th, .bin-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+  .bin-table tr.active td { background: var(--accent-light); font-weight: 600; }
+
+  .follow-up {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--border);
+  }
+  .follow-up label { margin-bottom: 8px; }
+  .follow-up .sub { font-weight: 600; color: var(--accent-dark); margin: 8px 0 4px; }
+
+  .toggle-group { display: flex; gap: 8px; margin-bottom: 14px; }
+  .toggle-btn {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fffdf9;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--ink-soft);
+  }
+  .toggle-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    font-weight: 600;
+  }
+
+  .preset-group { display: flex; gap: 8px; margin-bottom: 18px; }
+  .preset-btn {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fffdf9;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .preset-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    font-weight: 600;
+  }
+  .preset-btn[disabled] { cursor: default; opacity: 0.55; }
+  .preset-btn[disabled].active {
+    opacity: 1;
+    background: var(--ink-soft);
+    border-color: var(--ink-soft);
+    color: white;
+    font-weight: 600;
+  }
+
+  .timeline-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.85rem; }
+  .timeline-table th, .timeline-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+
+  .note { font-size: 0.8rem; color: var(--ink-soft); margin-top: 10px; }
+  footer { text-align: center; color: var(--ink-soft); font-size: 0.8rem; padding: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🪱 How Many Worms Do I Really Need?</h1>
+    <p>Answer a few questions about your kitchen scraps and find out.</p>
+  </header>
+
+  <!-- REACTIVE DASHBOARD -->
+  <div class="dashboard-sticky">
+    <div class="dashboard">
+      <div class="dash-stat">
+        <div class="dash-num" id="d_target">—</div>
+        <div class="dash-label">Target # of worms</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-num" id="d_binsize">—</div>
+        <div class="dash-sub" id="d_binlabel">—</div>
+        <div class="dash-label">Bin surface area</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-num" id="d_time">—</div>
+        <div class="dash-label">Time to full bin (from 50 worms)</div>
+      </div>
+    </div>
+    <div class="dashboard-fade"></div>
+  </div>
+
+  <!-- STEP 1: STEADY STATE NEED -->
+  <section>
+    <h2><span class="step-num">1</span> How many worms do I really need?</h2>
+    <p>Pick common items, or enter a total weight, for what your household composts in a week.</p>
+
+    <div class="toggle-group">
+      <button class="toggle-btn active" data-mode="items" onclick="setInputMode('items')">Pick common items</button>
+      <button class="toggle-btn" data-mode="weight" onclick="setInputMode('weight')">I know total lbs/week</button>
+    </div>
+
+    <div id="itemsMode">
+      <div class="field">
+        <label>People in household</label>
+        <input type="number" id="i_household" value="1" min="1" step="1" oninput="onHouseholdChange()">
+      </div>
+
+      <div class="preset-group">
+        <button type="button" class="preset-btn" id="preset_light" onclick="applyPreset('light')">🥕 Light Snacker</button>
+        <button type="button" class="preset-btn" id="preset_monster" onclick="applyPreset('monster')">🍉 Veggie &amp; Fruit Monster</button>
+        <button type="button" class="preset-btn" id="preset_custom" disabled>✏️ Custom</button>
+      </div>
+
+      <button type="button" class="link-toggle" id="customizeToggle" onclick="toggleCustomize()">Customize individual items ▸</button>
+      <div class="item-grid-wrap" id="itemGridWrap">
+        <div class="item-grid">
+          <div class="field"><label>Bananas (peels) / week</label><input type="number" id="i_banana" placeholder="6" min="0" oninput="onItemFieldEdited()" onkeydown="handleEnterAdvance(event, 'i_banana')"></div>
+          <div class="field"><label>Broccoli heads (scraps) / week</label><input type="number" id="i_broccoli" placeholder="2" min="0" oninput="onItemFieldEdited()" onkeydown="handleEnterAdvance(event, 'i_broccoli')"></div>
+          <div class="field"><label>Apple cores / week</label><input type="number" id="i_apple" placeholder="4" min="0" oninput="onItemFieldEdited()" onkeydown="handleEnterAdvance(event, 'i_apple')"></div>
+          <div class="field"><label>Coffee grounds, pots / week</label><input type="number" id="i_coffee" placeholder="7" min="0" oninput="onItemFieldEdited()" onkeydown="handleEnterAdvance(event, 'i_coffee')"></div>
+          <div class="field"><label>Eggshells / week</label><input type="number" id="i_egg" placeholder="6" min="0" oninput="onItemFieldEdited()" onkeydown="handleEnterAdvance(event, 'i_egg')"></div>
+          <div class="field"><label>Misc peels (carrot, potato, cucumber, etc.) / week</label><input type="number" id="i_miscpeels" placeholder="3" min="0" oninput="onItemFieldEdited()" onkeydown="handleEnterAdvance(event, 'i_miscpeels')"></div>
+          <div class="field"><label>Other salad/veg scraps (lb) / week</label><input type="number" id="i_other" placeholder="1" min="0" step="0.25" oninput="onItemFieldEdited()" onkeydown="handleEnterAdvance(event, 'i_other')"></div>
+        </div>
+        <p class="note">Rough scrap weights used: banana peel 0.25 lb, broccoli scraps 0.3 lb, apple core 0.1 lb, coffee grounds+filter 0.3 lb, eggshell 0.02 lb, misc peel 0.1 lb.</p>
+      </div>
+    </div>
+
+    <div id="weightMode" style="display:none">
+      <div class="field">
+        <label>Total food scraps per week (lbs)</label>
+        <input type="number" id="i_totalWeight" placeholder="4" min="0" step="0.25" oninput="calcAll()" onkeydown="handleEnterAdvance(event, 'i_totalWeight')">
+      </div>
+    </div>
+
+    <div class="result-box" id="s1_resultBox" tabindex="-1">
+      <div class="headline" id="s1_headline">—</div>
+      <div class="sub" id="s1_sub">—</div>
+      <div class="stat-row">
+        <div class="stat"><div class="num" id="s1_lbweek">—</div><div class="label">lb food / week</div></div>
+        <div class="stat"><div class="num" id="s1_wormlb">—</div><div class="label">lb of worms needed</div></div>
+        <div class="stat"><div class="num" id="s1_wormcount">—</div><div class="label">worms needed</div></div>
+        <div class="stat"><div class="num" id="s1_sqft">—</div><div class="label">sq ft of bin surface</div></div>
+      </div>
+
+      <table class="bin-table" id="binTable">
+        <thead><tr><th>Food scraps / week</th><th>Suggested bin</th><th>Approx. size</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="follow-up">
+      <p class="sub">Scraps come in bursts, not a steady trickle? You can safely skip up to 3–4 weeks of feeding.</p>
+      <p class="note">Worms coast on damp bedding alone without fresh scraps — up to ~2 months if bedding stays moist and paper is topped up. Never seal the bin; they still need airflow.</p>
+    </div>
+  </section>
+
+  <!-- STEP 2: GROWTH TIMELINE -->
+  <section>
+    <h2><span class="step-num">2</span> Starting from 50 worms, how long until I'm at full capacity?</h2>
+    <p>Most people start with fewer worms than they need and let the colony grow into the bin.</p>
+
+    <div class="field">
+      <label>Growth assumption</label>
+      <select id="i_growthRate" onchange="calcAll()">
+        <option value="60" selected>Ideal conditions (doubles every 60 days)</option>
+        <option value="90">Realistic home bin (doubles every 90 days)</option>
+        <option value="120">Cool / inconsistent conditions (doubles every 120 days)</option>
+      </select>
+    </div>
+
+    <div class="result-box">
+      <div class="headline" id="s3_headline">—</div>
+      <div class="sub" id="s3_sub">—</div>
+    </div>
+
+    <table class="timeline-table" id="timelineTable">
+      <thead><tr><th>Time elapsed</th><th>Estimated worm count</th><th>Food sustainable (lb/week)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <details class="inline-faq">
+      <summary>My bin exploded way faster than this predicts — why?</summary>
+      <p>This is common, and it's usually not a broken model — it's a miscounted starting point. If you started with dirt or castings scooped from someone else's established bin (rather than a counted batch of purchased worms), that scoop almost certainly carried a bunch of <b>cocoons</b> and small juveniles you never saw. Cocoons take about 3 weeks to hatch and each yields ~3 baby worms, so "4-5 visible worms" from donor dirt can really mean 50-100+ worms-in-progress already in the mix. Run the doubling math from that real number instead of the visible one, and "hundreds within 4 months" lines up fine.</p>
+      <p class="note">Rule of thumb: buying a counted batch of worms starts you at a known, all-adult population, so growth tracks the doubling estimate closely. Inheriting dirt/castings from an active bin front-loads cocoons and juveniles, so real growth is faster than the model until that head start is used up.</p>
+    </details>
+  </section>
+
+  <!-- MORE INFO -->
+  <details class="facts-section">
+    <summary>More info: worm care basics</summary>
+    <ul class="facts-list">
+      <li><b>Eat:</b> fruit/veggie scraps, coffee grounds &amp; filters, crushed eggshells, shredded paper — <b>avoid</b> meat, dairy, oily/salty/spicy food.</li>
+      <li><b>Feeding rate:</b> ~50% of body weight in food per day.</li>
+      <li><b>Best temp:</b> 55–77°F; slows down a lot below 50°F.</li>
+      <li><b>Reproduction:</b> a mature worm's raw fecundity is ~1–2 cocoons/week (~3 babies each), but hatch delay, imperfect hatch rates, maturation time, and crowding mean real bins double roughly every 60–90 days.</li>
+      <li><b>Density:</b> ~1,000 worms/lb; size bins by surface area, ~1 lb of worms per sq ft.</li>
+      <li><b>Air:</b> they breathe through moist skin — never seal a bin, but with ventilation they survive weeks without food.</li>
+    </ul>
+  </details>
+
+  <footer>Figures are practical rules of thumb gathered from vermicomposting guides — actual results vary with bin conditions, worm health, and species mix.</footer>
+</div>
+
+<script>
+const WORMS_PER_LB = 1000;
+const FOOD_RATE_PER_LB_PER_DAY = 0.5; // lb food per lb worms per day
+const SQFT_PER_LB = 1; // 1 lb worms per sq ft surface
+const START_WORMS = 50;
+
+const ITEM_WEIGHTS = { banana: 0.25, broccoli: 0.3, apple: 0.1, coffee: 0.3, egg: 0.02, miscpeels: 0.1 };
+
+const PRESETS = {
+  light: {
+    label: 'Light Snacker',
+    perPerson: { i_banana: 2, i_broccoli: 1, i_apple: 2, i_coffee: 3, i_egg: 2, i_miscpeels: 1, i_other: 0.25 },
+  },
+  monster: {
+    label: 'Veggie & Fruit Monster',
+    perPerson: { i_banana: 8, i_broccoli: 4, i_apple: 6, i_coffee: 10, i_egg: 8, i_miscpeels: 4, i_other: 1 },
+  },
+};
+const ROUND_QUARTER_FIELDS = new Set(['i_other']);
+
+const BIN_TIERS = [
+  { min: 0, max: 1.75, label: 'Small tote', size: '8–10 gal, ~1 sq ft' },
+  { min: 1.75, max: 3.5, label: 'Medium tote', size: '18 gal, ~2 sq ft' },
+  { min: 3.5, max: 7, label: 'Large tote / stacked tray bin', size: '27–30 gal, ~3–4 sq ft' },
+  { min: 7, max: Infinity, label: 'Multiple bins / flow-through system', size: '4+ sq ft' },
+];
+
+function getBinTier(weeklyLb) {
+  return BIN_TIERS.find(t => weeklyLb >= t.min && weeklyLb < t.max) || BIN_TIERS[BIN_TIERS.length - 1];
+}
+
+function setInputMode(mode) {
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  document.getElementById('itemsMode').style.display = mode === 'items' ? 'block' : 'none';
+  document.getElementById('weightMode').style.display = mode === 'weight' ? 'block' : 'none';
+  calcAll();
+}
+
+const ITEMS_INPUT_ORDER = ['i_banana', 'i_broccoli', 'i_apple', 'i_coffee', 'i_egg', 'i_miscpeels', 'i_other'];
+const WEIGHT_INPUT_ORDER = ['i_totalWeight'];
+
+let activePreset = null; // 'light' | 'monster' | null
+let customMode = false;
+
+function updatePresetButtons() {
+  document.getElementById('preset_light').classList.toggle('active', activePreset === 'light');
+  document.getElementById('preset_monster').classList.toggle('active', activePreset === 'monster');
+  document.getElementById('preset_custom').classList.toggle('active', customMode);
+}
+
+function scrollToResultBox() {
+  const resultBox = document.getElementById('s1_resultBox');
+  const stickyWrap = document.querySelector('.dashboard-sticky');
+  const offset = (stickyWrap ? stickyWrap.getBoundingClientRect().height : 0) + 16;
+  const targetTop = window.pageYOffset + resultBox.getBoundingClientRect().top - offset;
+  window.scrollTo({ top: Math.max(targetTop, 0), behavior: 'smooth' });
+}
+
+function revealResultBox(focus = false) {
+  const resultBox = document.getElementById('s1_resultBox');
+  scrollToResultBox();
+  resultBox.classList.remove('pulse');
+  void resultBox.offsetWidth; // restart the animation
+  resultBox.classList.add('pulse');
+  if (focus) resultBox.focus({ preventScroll: true });
+}
+
+function toggleCustomize() {
+  const wrap = document.getElementById('itemGridWrap');
+  const btn = document.getElementById('customizeToggle');
+  const expanded = wrap.classList.toggle('expanded');
+  btn.textContent = expanded ? 'Hide individual items ▾' : 'Customize individual items ▸';
+}
+
+function applyPreset(key, reveal = true) {
+  const preset = PRESETS[key];
+  const household = Math.max(parseFloat(document.getElementById('i_household').value) || 1, 1);
+  Object.entries(preset.perPerson).forEach(([id, perPersonVal]) => {
+    const raw = perPersonVal * household;
+    const rounded = ROUND_QUARTER_FIELDS.has(id) ? Math.round(raw / 0.25) * 0.25 : Math.round(raw);
+    document.getElementById(id).value = rounded;
+  });
+  activePreset = key;
+  customMode = false;
+  updatePresetButtons();
+  calcAll();
+  if (reveal) revealResultBox();
+}
+
+function onHouseholdChange() {
+  if (activePreset && !customMode) {
+    applyPreset(activePreset, false);
+  }
+}
+
+function onItemFieldEdited() {
+  activePreset = null;
+  customMode = true;
+  updatePresetButtons();
+  calcAll();
+}
+
+function handleEnterAdvance(event, currentId) {
+  if (event.key !== 'Enter') return;
+  event.preventDefault();
+  const order = WEIGHT_INPUT_ORDER.includes(currentId) ? WEIGHT_INPUT_ORDER : ITEMS_INPUT_ORDER;
+  const nextId = order[order.indexOf(currentId) + 1];
+  if (nextId) {
+    const nextEl = document.getElementById(nextId);
+    nextEl.focus();
+    nextEl.select();
+  } else {
+    revealResultBox(true);
+  }
+}
+
+function getWeeklyLb() {
+  const mode = document.querySelector('.toggle-btn.active').dataset.mode;
+  if (mode === 'weight') {
+    return parseFloat(document.getElementById('i_totalWeight').value) || 0;
+  }
+  const banana = (parseFloat(document.getElementById('i_banana').value) || 0) * ITEM_WEIGHTS.banana;
+  const broccoli = (parseFloat(document.getElementById('i_broccoli').value) || 0) * ITEM_WEIGHTS.broccoli;
+  const apple = (parseFloat(document.getElementById('i_apple').value) || 0) * ITEM_WEIGHTS.apple;
+  const coffee = (parseFloat(document.getElementById('i_coffee').value) || 0) * ITEM_WEIGHTS.coffee;
+  const egg = (parseFloat(document.getElementById('i_egg').value) || 0) * ITEM_WEIGHTS.egg;
+  const miscpeels = (parseFloat(document.getElementById('i_miscpeels').value) || 0) * ITEM_WEIGHTS.miscpeels;
+  const other = parseFloat(document.getElementById('i_other').value) || 0;
+  return banana + broccoli + apple + coffee + egg + miscpeels + other;
+}
+
+let currentTargetLb = null;
+let currentSqft = null;
+let currentWeeklyLb = 0;
+let currentDaysNeeded = null;
+
+function calcStep1() {
+  const weeklyLb = getWeeklyLb();
+  currentWeeklyLb = weeklyLb;
+
+  if (weeklyLb <= 0) {
+    currentTargetLb = null;
+    currentSqft = null;
+    document.getElementById('s1_headline').textContent = 'Add your scraps above to see a recommendation';
+    document.getElementById('s1_sub').textContent = '—';
+    ['s1_lbweek', 's1_wormlb', 's1_wormcount', 's1_sqft'].forEach(id => {
+      document.getElementById(id).textContent = '—';
+    });
+    document.querySelector('#binTable tbody').innerHTML = '';
+    return;
+  }
+
+  const wormLb = weeklyLb / (FOOD_RATE_PER_LB_PER_DAY * 7);
+  const wormCount = Math.round(wormLb * WORMS_PER_LB);
+  const sqft = wormLb / SQFT_PER_LB;
+
+  currentTargetLb = wormLb;
+  currentSqft = sqft;
+
+  document.getElementById('s1_headline').textContent =
+    `You need about ${wormLb.toFixed(2)} lb of worms (~${wormCount.toLocaleString()} worms)`;
+  document.getElementById('s1_sub').textContent =
+    `Based on ${weeklyLb.toFixed(2)} lb of scraps/week, assuming worms eat ~50% of their body weight per day.`;
+  document.getElementById('s1_lbweek').textContent = weeklyLb.toFixed(2);
+  document.getElementById('s1_wormlb').textContent = wormLb.toFixed(2);
+  document.getElementById('s1_wormcount').textContent = wormCount.toLocaleString();
+  document.getElementById('s1_sqft').textContent = sqft.toFixed(1);
+
+  const tier = getBinTier(weeklyLb);
+  const tbody = document.querySelector('#binTable tbody');
+  tbody.innerHTML = '';
+  BIN_TIERS.forEach(t => {
+    const tr = document.createElement('tr');
+    tr.classList.toggle('active', t === tier);
+    const rangeLabel = t.max === Infinity ? `Over ${t.min} lb` : (t.min === 0 ? `Up to ${t.max} lb` : `${t.min}–${t.max} lb`);
+    tr.innerHTML = `<td>${rangeLabel}</td><td>${t.label}</td><td>${t.size}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function calcGrowth() {
+  const tbody = document.querySelector('#timelineTable tbody');
+  tbody.innerHTML = '';
+
+  if (currentTargetLb === null) {
+    document.getElementById('s3_headline').textContent = 'Add your scraps in Step 1 to see a timeline';
+    document.getElementById('s3_sub').textContent = '—';
+    currentDaysNeeded = null;
+    return;
+  }
+
+  const doublingDays = parseFloat(document.getElementById('i_growthRate').value);
+  const startLb = START_WORMS / WORMS_PER_LB;
+  const targetLb = currentTargetLb;
+
+  if (startLb >= targetLb) {
+    document.getElementById('s3_headline').textContent = "You're already at (or above) your target — no growth needed";
+    document.getElementById('s3_sub').textContent = `Starting with ${START_WORMS} worms already covers the ~${Math.round(targetLb * WORMS_PER_LB).toLocaleString()} worm target from Step 1.`;
+    currentDaysNeeded = 0;
+    return;
+  }
+
+  const daysNeeded = doublingDays * Math.log2(targetLb / startLb);
+  const monthsNeeded = daysNeeded / 30.44;
+  currentDaysNeeded = daysNeeded;
+
+  document.getElementById('s3_headline').textContent =
+    `About ${Math.ceil(daysNeeded)} days (~${monthsNeeded.toFixed(1)} months) to reach your target`;
+  document.getElementById('s3_sub').textContent =
+    `Growing from ${START_WORMS} worms to ~${Math.round(targetLb * WORMS_PER_LB).toLocaleString()} worms, doubling every ${doublingDays} days.`;
+
+  let lb = startLb;
+  let day = 0;
+  const rows = [];
+  rows.push([day, lb]);
+  while (lb < targetLb && rows.length < 12) {
+    day += doublingDays;
+    lb *= 2;
+    rows.push([day, Math.min(lb, targetLb * 1.05)]);
+  }
+  rows.forEach(([d, lbVal]) => {
+    const tr = document.createElement('tr');
+    const months = d / 30.44;
+    const wormCount = Math.round(lbVal * WORMS_PER_LB);
+    const sustainableLb = lbVal * FOOD_RATE_PER_LB_PER_DAY * 7;
+    tr.innerHTML = `<td>${d === 0 ? 'Day 0 (start)' : `Day ${Math.round(d)} (~${months.toFixed(1)} mo)`}</td>
+                    <td>${wormCount.toLocaleString()}</td>
+                    <td>${sustainableLb.toFixed(2)}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function updateDashboard() {
+  if (currentTargetLb === null) {
+    document.getElementById('d_target').textContent = '—';
+    document.getElementById('d_binsize').textContent = '—';
+    document.getElementById('d_binlabel').textContent = '—';
+    document.getElementById('d_time').textContent = '—';
+    return;
+  }
+
+  const targetCount = Math.round(currentTargetLb * WORMS_PER_LB);
+  document.getElementById('d_target').textContent = targetCount.toLocaleString();
+
+  document.getElementById('d_binsize').textContent = `${currentSqft.toFixed(1)} sq ft`;
+  document.getElementById('d_binlabel').textContent = getBinTier(currentWeeklyLb).label;
+
+  if (currentDaysNeeded === null) {
+    document.getElementById('d_time').textContent = '—';
+  } else if (currentDaysNeeded <= 0) {
+    document.getElementById('d_time').textContent = "You're already there";
+  } else {
+    const months = currentDaysNeeded / 30.44;
+    document.getElementById('d_time').textContent = months < 1 ? `${Math.ceil(currentDaysNeeded)} days` : `~${months.toFixed(1)} months`;
+  }
+}
+
+function calcAll() {
+  calcStep1();
+  calcGrowth();
+  updateDashboard();
+}
+
+calcAll();
+</script>
+</body>
+</html>
